@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Yorie — Portfolio</title>
+  <meta name="description" content="Portfolio Yorie — Web Developer & UI Enthusiast" />
+  <style>
+    :root{
+      --bg:#0f1020;
+      --card:#0f1724;
+      --muted:#98a0b3;
+      --accent1:#7c3aed;
+      --accent2:#06b6d4;
+      --glass: rgba(255,255,255,0.04);
+      --radius:14px;
+      --maxw:1100px;
+      --ff: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:var(--ff);
+      background: linear-gradient(180deg,#06060b 0%, #0b0e1a 100%);
+      color:#e6eef8;
+      line-height:1.5;
+      -webkit-font-smoothing:antialiased;
+    }
+    .container{width:90%;max-width:var(--maxw);margin:0 auto}
+    .site-header{position:sticky;top:0;z-index:40;backdrop-filter:blur(6px);background:linear-gradient(180deg,rgba(10,10,20,0.6),rgba(10,10,20,0.35))}
+    .header-inner{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+    .brand-mark{width:44px;height:44px;border-radius:10px;display:inline-grid;place-items:center;background:linear-gradient(135deg,var(--accent1),var(--accent2));font-weight:700;font-size:18px;color:white;box-shadow:0 6px 18px rgba(124,58,237,0.15)}
+    .brand-text{font-weight:700;letter-spacing:0.3px}
+    .nav ul{display:flex;gap:18px;list-style:none;padding:0;margin:0}
+    .nav a{text-decoration:none;color:var(--muted);padding:8px;border-radius:8px;transition:all .18s}
+    .nav a:hover{color:var(--accent2);transform:translateY(-2px)}
+    .nav-toggle{display:none;background:none;border:0;cursor:pointer;padding:8px}
+    .nav-toggle span{display:block;width:22px;height:2px;background:var(--muted);margin:4px 0;border-radius:2px;transition:all .2s}
+    .nav-toggle.active span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+    .nav-toggle.active span:nth-child(2){opacity:0}
+    .nav-toggle.active span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+    .hero{position:relative;padding:64px 0 32px;overflow:visible}
+    .hero-inner{display:grid;grid-template-columns:1fr 360px;gap:28px;align-items:center}
+    .hero-title{font-size:38px;margin:0 0 10px}
+    .hero-title span{background:linear-gradient(90deg,var(--accent1),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero-sub{color:var(--muted);margin:0 0 18px}
+    .hero-ctas{display:flex;gap:12px}
+    .btn{display:inline-block;padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:600;border:1px solid transparent}
+    .btn.small{padding:8px 12px;font-size:14px}
+    .btn.primary{background:linear-gradient(90deg,var(--accent1),var(--accent2));color:white;box-shadow:0 8px 24px rgba(6,182,212,0.08)}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+    .card-profile{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));border-radius:16px;padding:18px;text-align:center;box-shadow:0 8px 30px rgba(2,6,23,0.6)}
+    .avatar{width:84px;height:84px;border-radius:12px;display:inline-grid;place-items:center;background:linear-gradient(135deg,var(--accent2),var(--accent1));font-size:28px;font-weight:700;color:white;margin:0 auto 8px}
+    .profile-stats{display:flex;gap:10px;justify-content:center;margin-top:12px}
+    .profile-stats div{min-width:60px;text-align:center}
+    .muted{color:var(--muted)}
+    .hero-deco{position:absolute;right:-6%;top:8%;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(124,58,237,0.14),transparent 40%),radial-gradient(circle at 70% 70%,rgba(6,182,212,0.08),transparent 30%);filter:blur(30px);pointer-events:none}
+    .section{padding:48px 0}
+    .section-title{font-size:20px;margin:0 0 18px}
+    .about-grid{display:grid;grid-template-columns:1fr 320px;gap:20px;align-items:start}
+    .about-list{margin:12px 0 0;padding-left:18px}
+    .skill-pill{display:inline-block;background:var(--glass);padding:8px 10px;border-radius:999px;margin:6px 6px 0 0;font-size:13px;color:var(--muted)}
+    .skill-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+    .skill h4{margin:0 0 6px}
+    .skill-bar{background:rgba(255,255,255,0.03);height:10px;border-radius:999px;overflow:hidden}
+    .skill-bar span{display:block;height:100%;background:linear-gradient(90deg,var(--accent1),var(--accent2));transition:width .8s}
+    .projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .project-card{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));border-radius:12px;overflow:hidden;display:flex;flex-direction:column;min-height:220px;box-shadow:0 8px 24px rgba(2,6,23,0.6);transition:transform .18s}
+    .project-card:hover{transform:translateY(-8px)}
+    .project-media{height:120px;background:linear-gradient(90deg,rgba(124,58,237,0.12),rgba(6,182,212,0.08))}
+    .project-body{padding:14px}
+    .project-tags{margin:10px 0;display:flex;gap:8px}
+    .project-tags span{background:rgba(255,255,255,0.03);padding:6px 8px;border-radius:8px;font-size:12px;color:var(--muted)}
+    .contact-grid{display:grid;grid-template-columns:1fr 420px;gap:20px;align-items:start}
+    .contact-list{list-style:none;padding:0;margin:12px 0}
+    .contact-list a{color:var(--accent2);text-decoration:none}
+    .contact-form label{display:block;margin-bottom:12px}
+    .contact-form input,.contact-form textarea{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit;outline:none}
+    .form-actions{text-align:right;margin-top:8px}
+    .site-footer{border-top:1px solid rgba(255,255,255,0.03);padding:18px 0;margin-top:24px}
+    .footer-inner{display:flex;justify-content:space-between;align-items:center}
+    @media (max-width:1000px){
+      .hero-inner{grid-template-columns:1fr 320px}
+      .projects-grid{grid-template-columns:repeat(2,1fr)}
+      .about-grid{grid-template-columns:1fr}
+      .contact-grid{grid-template-columns:1fr}
+    }
+    @media (max-width:760px){
+      .nav{position:fixed;right:12px;top:64px;background:transparent}
+      .nav ul{flex-direction:column;background:linear-gradient(180deg,rgba(10,10,20,0.9),rgba(10,10,20,0.95));padding:12px;border-radius:12px;backdrop-filter:blur(6px)}
+      .nav{display:block;transform-origin:top right}
+      .nav:not(.open){display:none}
+      .nav-toggle{display:block}
+      .hero-inner{grid-template-columns:1fr}
+      .projects-grid{grid-template-columns:1fr}
+      .header-inner{gap:10px}
+    }
+    @media (prefers-reduced-motion: reduce){*{transition:none!important}}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#home">
+        <span class="brand-mark">Y</span>
+        <span class="brand-text">Yorie</span>
+      </a>
+      <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+      <nav class="nav" id="nav">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="container hero-inner">
+        <div class="hero-left">
+          <h1 class="hero-title">Halo — saya <span>Yorie</span>.</h1>
+          <p class="hero-sub">Saya seorang Web Developer yang menyukai desain bersih, performa cepat, dan interaksi halus.</p>
+          <div class="hero-ctas">
+            <a class="btn primary" href="#projects">Lihat Project</a>
+            <a class="btn ghost" href="#contact">Hubungi</a>
+          </div>
+        </div>
+        <div class="hero-right">
+          <div class="card-profile">
+            <div class="avatar">Y</div>
+            <h3>Yorie</h3>
+            <p class="muted">Web Developer • UI Enthusiast</p>
+            <div class="profile-stats">
+              <div><strong>5+</strong><span>Projects</span></div>
+              <div><strong>3</strong><span>Years</span></div>
+              <div><strong>10k+</strong><span>Lines</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-deco"></div>
+    </section>
+
+    <section id="about" class="section about">
+      <div class="container">
+        <h2 class="section-title">About</h2>
+        <div class="about-grid">
+          <div>
+            <p>Saya fokus membuat aplikasi web modern dengan pengalaman pengguna yang halus. Saya mahir membangun antarmuka responsif, mengoptimalkan performa, dan mengimplementasikan desain yang mudah digunakan.</p>
+            <ul class="about-list">
+              <li>Berpengalaman: HTML, CSS, JavaScript</li>
+              <li>Mengutamakan: Keterbacaan, aksesibilitas, dan performa</li>
+              <li>Suka mencoba: UI micro-interactions & animasi</li>
+            </ul>
+          </div>
+          <div class="skills-quick">
+            <h3>Quick facts</h3>
+            <p class="muted">Selalu belajar hal baru, bekerja baik tim atau solo, dan suka solusi sederhana namun elegan.</p>
+            <div class="skill-pill">Problem Solving</div>
+            <div class="skill-pill">Responsive Design</div>
+            <div class="skill-pill">Performance</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="section skills">
+      <div class="container">
+        <h2 class="section-title">Skills</h2>
+        <div class="skill-grid">
+          <div class="skill"><h4>Frontend</h4><p>HTML • CSS • JavaScript • React</p><div class="skill-bar"><span style="width:85%"></span></div></div>
+          <div class="skill"><h4>Styling</h4><p>CSS3 • Flexbox • Grid • Animations</p><div class="skill-bar"><span style="width:90%"></span></div></div>
+          <div class="skill"><h4>Tools</h4><p>Git • VSCode • Figma • Chrome DevTools</p><div class="skill-bar"><span style="width:80%"></span></div></div>
+          <div class="skill"><h4>Basic Backend</h4><p>Node.js • Express • REST APIs</p><div class="skill-bar"><span style="width:60%"></span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section projects">
+      <div class="container">
+        <h2 class="section-title">Selected Projects</h2>
+        <div class="projects-grid">
+          <article class="project-card">
+            <div class="project-media"></div>
+            <div class="project-body">
+              <h3>Project A — Portofolio Interaktif</h3>
+              <p class="muted">Website portofolio interaktif dengan animasi micro-interactions dan performa optimal.</p>
+              <div class="project-tags"><span>HTML</span><span>CSS</span><span>JS</span></div>
+              <a class="btn small" href="#">Lihat</a>
+            </div>
+          </article>
+          <article class="project-card">
+            <div class="project-media"></div>
+            <div class="project-body">
+              <h3>Project B — Dashboard Analitik</h3>
+              <p class="muted">Dashboard sederhana untuk visualisasi data dengan komponen reusable.</p>
+              <div class="project-tags"><span>React</span><span>Charts</span><span>API</span></div>
+              <a class="btn small" href="#">Lihat</a>
+            </div>
+          </article>
+          <article class="project-card">
+            <div class="project-media"></div>
+            <div class="project-body">
+              <h3>Project C — Mini Game Web</h3>
+              <p class="muted">Game mini untuk latihan JavaScript dan DOM manipulation.</p>
+              <div class="project-tags"><span>JavaScript</span><span>Canvas</span><span>Game</span></div>
+              <a class="btn small" href="#">Lihat</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section contact">
+      <div class="container">
+        <h2 class="section-title">Contact</h2>
+        <div class="contact-grid">
+          <div>
+            <p class="muted">Ingin bekerja sama atau ngobrol soal project? Kirim pesan saja.</p>
+            <ul class="contact-list">
+              <li><strong>Email:</strong> <a href="mailto:yorie@example.com">yorie@example.com</a></li>
+              <li><strong>LinkedIn:</strong> <a href="#">linkedin.com/in/yorie</a></li>
+              <li><strong>GitHub:</strong> <a href="#">github.com/yorie</a></li>
+            </ul>
+          </div>
+          <form class="contact-form" action="#" onsubmit="alert('Form demo — ganti action ke endpointmu'); return false;">
+            <label><span>Nama</span><input type="text" name="name" required /></label>
+            <label><span>Email</span><input type="email" name="email" required /></label>
+            <label><span>Pesan</span><textarea name="message" rows="4" required></textarea></label>
+            <div class="form-actions"><button class="btn primary" type="submit">Kirim Pesan</button></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> Yorie — Built with ❤️</p>
+      <div class="social"><a href="#">GH</a><a href="#">IN</a></div>
+    </div>
+  </footer>
+
+  <script>
+    const nav=document.getElementById('nav');
+    const navToggle=document.getElementById('navToggle');
+    navToggle.addEventListener('click',()=>{nav.classList.toggle('open');navToggle.classList.toggle('active');});
+    document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('
